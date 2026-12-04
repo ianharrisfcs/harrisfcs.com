@@ -304,7 +304,7 @@ const curatedGoogleReviews=[{"name":"Zak Barsuglia","text":"Ian is super knowled
 document.querySelectorAll('footer').forEach(footer=>{
   footer.innerHTML=`<div class="wrap"><div class="footergrid">
     <div><a class="brand" href="/">Harris<span>FCS</span></a><p>Independent, family-owned managed IT, security, and compliance services for businesses.</p><p><a href="mailto:office@harrisfcs.com">office@harrisfcs.com</a><br><a href="tel:+15412040597">541-204-0597</a></p></div>
-    <div><strong>Explore</strong><p><a href="/managed-it-services/">Managed IT</a><br><a href="/cybersecurity/">Cybersecurity</a><br><a href="/it-projects/">IT Projects</a><br><a href="/resources/">Free Resources</a><br><a href="/blog/">Blog</a></p></div>
+    <div><strong>Explore</strong><p><a href="/managed-it-services/">Managed IT</a><br><a href="/cybersecurity/">Cybersecurity</a><br><a href="/it-projects/">IT Projects</a><br><a href="/resources/">Free Resources</a><br><a href="/resources/software/">Software Picks</a><br><a href="/blog/">Blog</a></p></div>
     <div><strong>Company &amp; links</strong><p><a href="/about/">About</a><br><a href="/careers/">Careers</a><br><a href="/faq/">FAQ</a><br><a href="/privacy/">Privacy</a><br><a href="https://wispcheck.com">WISPCheck</a><br><a href="https://harrisfcs.rmmservices.net/">Client Portal</a></p></div>
   </div><div class="fine">© <span data-year>${new Date().getFullYear()}</span> HarrisFCS. Compliance support is not legal advice.</div></div>`;
 });
