@@ -67,7 +67,12 @@ document.querySelectorAll('.navlinks').forEach(navlinks=>{
         <a href="/retail-multi-location-it/">Retail &amp; Multi-Site Businesses</a>
       </div>
     </details>
-    <a href="/resources/">Resources</a>
+    <details class="nav-dropdown"><summary>Resources <span class="nav-chevron" aria-hidden="true"></span></summary>
+      <div class="nav-dropdown-menu">
+        <a href="/resources/" class="nav-dropdown-heading">All resources</a>
+        <a href="/roadmap/">Roadmap</a>
+      </div>
+    </details>
     <a href="/blog/">Blog</a>
     <a href="/about/">About</a>
     <a href="/careers/">Careers</a>
