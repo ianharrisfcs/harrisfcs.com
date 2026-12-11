@@ -307,29 +307,64 @@ const curatedGoogleReviews=[{"name":"Echo Underwood","text":"HarrisFCS is a grea
   const source=document.createElement('a');source.className='review-source';source.textContent='Google Reviews ↗';source.href=sourceUrl;source.target='_blank';source.rel='noopener noreferrer';
   footer.append(name,source);card.append(stars,quote,toggle,footer);track.append(card);
  });
- let index=0;
- const visible=()=>window.innerWidth<=600?1:window.innerWidth<=900?2:3;
- const maxIndex=()=>Math.max(0,reviews.length-visible());
- function render(){index=Math.max(0,Math.min(index,maxIndex()));const card=track.firstElementChild;if(!card)return;const gap=parseFloat(getComputedStyle(track).columnGap)||18;track.style.transform='translate3d('+(-index*(card.getBoundingClientRect().width+gap))+'px,0,0)';prev.disabled=index===0;next.disabled=index===maxIndex();}
+ // Duplicate the visible sequence for a seamless, continuous marquee.
+ const originalCards=[...track.children];
+ originalCards.forEach(card=>{
+  const clone=card.cloneNode(true);
+  clone.removeAttribute('id');
+  clone.querySelectorAll('[id]').forEach(el=>el.removeAttribute('id'));
+  clone.setAttribute('aria-hidden','true');
+  clone.inert=true;
+  track.appendChild(clone);
+ });
  const reducedMotion=window.matchMedia('(prefers-reduced-motion: reduce)');
- let paused=false;
- let timer=null;
- const stop=()=>{if(timer!==null){clearInterval(timer);timer=null;}};
- const start=()=>{stop();if(paused||reducedMotion.matches||reviews.length<=visible())return;timer=setInterval(()=>{index=index>=maxIndex()?0:index+1;render();},4800);};
- const pause=()=>{paused=true;stop();};
- const resume=()=>{paused=false;start();};
- prev.addEventListener('click',()=>{index=index<=0?maxIndex():index-1;render();start()});
- next.addEventListener('click',()=>{index=index>=maxIndex()?0:index+1;render();start()});
- section.addEventListener('mouseenter',pause);
- section.addEventListener('mouseleave',resume);
- section.addEventListener('focusin',pause);
- section.addEventListener('focusout',event=>{if(!section.contains(event.relatedTarget))resume();});
- section.addEventListener('touchstart',pause,{passive:true});
- section.addEventListener('touchend',()=>{if(!section.querySelector('.review-card.expanded'))resume();},{passive:true});
- track.addEventListener('click',event=>{if(event.target.closest('.review-expand')){if(track.querySelector('.review-card.expanded'))pause();else resume();}});
- window.addEventListener('resize',()=>{render();start();});
- if(reducedMotion.addEventListener)reducedMotion.addEventListener('change',start);
- render();start();
+ let offset=0,cycle=0,lastTime=0,frame=0,paused=false;
+ const speed=24; // pixels per second; intentionally slow enough to read.
+ function measure(){
+  const first=originalCards[0],duplicate=track.children[originalCards.length];
+  if(!first||!duplicate)return;
+  cycle=duplicate.offsetLeft-first.offsetLeft;
+  if(cycle>0)offset=((offset%cycle)+cycle)%cycle;
+  paint();
+ }
+ function paint(){track.style.transform='translate3d('+(-offset)+'px,0,0)';}
+ function tick(now){
+  if(lastTime&&!paused&&!reducedMotion.matches&&cycle>0){
+   offset=(offset+Math.min(now-lastTime,80)*speed/1000)%cycle;
+   paint();
+  }
+  lastTime=now;
+  frame=requestAnimationFrame(tick);
+ }
+ function pause(){paused=true;}
+ function resume(){if(!track.querySelector('.review-card.expanded'))paused=false;lastTime=0;}
+ function nudge(direction){
+  if(!cycle)return;
+  const card=originalCards[0];
+  const gap=parseFloat(getComputedStyle(track).columnGap)||18;
+  const step=card.getBoundingClientRect().width+gap;
+  offset=((offset+direction*step)%cycle+cycle)%cycle;
+  paint();
+ }
+ prev.addEventListener('click',()=>nudge(-1));
+ next.addEventListener('click',()=>nudge(1));
+ viewport.addEventListener('mouseenter',pause);
+ viewport.addEventListener('mouseleave',resume);
+ viewport.addEventListener('focusin',pause);
+ viewport.addEventListener('focusout',event=>{if(!viewport.contains(event.relatedTarget))resume();});
+ viewport.addEventListener('touchstart',pause,{passive:true});
+ viewport.addEventListener('touchend',resume,{passive:true});
+ track.addEventListener('click',event=>{
+  if(event.target.closest('.review-expand')){
+   if(originalCards.some(card=>card.classList.contains('expanded')))pause();
+   else resume();
+  }
+ });
+ document.addEventListener('visibilitychange',()=>{lastTime=0;});
+ window.addEventListener('resize',measure);
+ if(document.fonts&&document.fonts.ready)document.fonts.ready.then(measure);
+ measure();
+ frame=requestAnimationFrame(tick);
 })();
 
 // Standardize the footer across all site pages.
