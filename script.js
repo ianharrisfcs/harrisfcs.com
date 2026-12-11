@@ -46,7 +46,7 @@ document.querySelectorAll('.navlinks').forEach(navlinks=>{
   navlinks.innerHTML=`
     <details class="nav-dropdown"><summary>Services <span class="nav-chevron" aria-hidden="true"></span></summary>
       <div class="nav-dropdown-menu">
-        <a href="/#services" class="nav-dropdown-heading">All services</a>
+        <a href="/services/" class="nav-dropdown-heading">All services</a>
         <a href="/managed-it-services/">Managed IT Services</a>
         <a href="/cybersecurity/">Cybersecurity</a>
         <a href="/it-projects/">IT Projects</a>
@@ -60,7 +60,7 @@ document.querySelectorAll('.navlinks').forEach(navlinks=>{
     </details>
     <details class="nav-dropdown"><summary>Industries <span class="nav-chevron" aria-hidden="true"></span></summary>
       <div class="nav-dropdown-menu">
-        <a href="/#industries" class="nav-dropdown-heading">All industries</a>
+        <a href="/industries/" class="nav-dropdown-heading">All industries</a>
         <a href="/tax-accounting-it-wisp/">Tax &amp; Accounting</a>
         <a href="/healthcare-it-hipaa/">Healthcare, Dental &amp; Chiropractic</a>
         <a href="/professional-services-it/">Small Business &amp; Professional Services</a>
