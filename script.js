@@ -69,8 +69,11 @@ document.querySelectorAll('.navlinks').forEach(navlinks=>{
     </details>
     <details class="nav-dropdown"><summary>Resources <span class="nav-chevron" aria-hidden="true"></span></summary>
       <div class="nav-dropdown-menu">
-        <a href="/resources/" class="nav-dropdown-heading">All resources</a>
-        <a href="/roadmap/">Roadmap</a>
+        <a href="/resources/" class="nav-dropdown-heading">All Resources</a>
+        <a href="/resources/zero-dollar-it-audit/">The $0 IT Audit</a>
+        <a href="/resources/software/">Software Picks</a>
+        <a href="https://wispcheck.com" target="_blank" rel="noopener noreferrer">WISPCheck ↗</a>
+        <a href="/roadmap/">Development Roadmap</a>
       </div>
     </details>
     <a href="/blog/">Blog</a>
