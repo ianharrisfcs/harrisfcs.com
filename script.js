@@ -110,6 +110,7 @@ if(location.pathname==='/' || location.pathname==='/index.html'){
         <div class="terminal-title">HarrisFCS / system console</div>
         <div class="terminal-window-controls" aria-hidden="true"><span class="terminal-window-minimize"></span><span class="terminal-window-maximize"></span><span class="terminal-window-close"></span></div>
       </div>
+      <div class="terminal-statusbar" aria-label="Illustrative managed IT activity"><span><i></i> Devices</span><span><i></i> Security</span><span><i></i> Backups</span></div>
       <div class="terminal-screen">
         <div class="terminal-history" id="terminal-history"></div>
         <div class="terminal-line"><span class="terminal-prompt">harrisfcs:~$</span> <span id="terminal-typing"></span><span class="terminal-cursor">▋</span></div>
@@ -137,7 +138,7 @@ if(location.pathname==='/' || location.pathname==='/index.html'){
       block.querySelector('.terminal-command').textContent=entry.cmd;
       block.querySelector('.terminal-output').textContent=entry.out;
       historyEl.appendChild(block);
-      while(historyEl.children.length>3) historyEl.removeChild(historyEl.firstChild);
+      while(historyEl.children.length>4) historyEl.removeChild(historyEl.firstChild);
       terminal.querySelector('.terminal-screen').scrollTop=terminal.querySelector('.terminal-screen').scrollHeight;
     };
 
@@ -310,10 +311,25 @@ const curatedGoogleReviews=[{"name":"Echo Underwood","text":"HarrisFCS is a grea
  const visible=()=>window.innerWidth<=600?1:window.innerWidth<=900?2:3;
  const maxIndex=()=>Math.max(0,reviews.length-visible());
  function render(){index=Math.max(0,Math.min(index,maxIndex()));const card=track.firstElementChild;if(!card)return;const gap=parseFloat(getComputedStyle(track).columnGap)||18;track.style.transform='translate3d('+(-index*(card.getBoundingClientRect().width+gap))+'px,0,0)';prev.disabled=index===0;next.disabled=index===maxIndex();}
- prev.addEventListener('click',()=>{index--;render()});
- next.addEventListener('click',()=>{index++;render()});
- window.addEventListener('resize',render);
- render();
+ const reducedMotion=window.matchMedia('(prefers-reduced-motion: reduce)');
+ let paused=false;
+ let timer=null;
+ const stop=()=>{if(timer!==null){clearInterval(timer);timer=null;}};
+ const start=()=>{stop();if(paused||reducedMotion.matches||reviews.length<=visible())return;timer=setInterval(()=>{index=index>=maxIndex()?0:index+1;render();},4800);};
+ const pause=()=>{paused=true;stop();};
+ const resume=()=>{paused=false;start();};
+ prev.addEventListener('click',()=>{index=index<=0?maxIndex():index-1;render();start()});
+ next.addEventListener('click',()=>{index=index>=maxIndex()?0:index+1;render();start()});
+ section.addEventListener('mouseenter',pause);
+ section.addEventListener('mouseleave',resume);
+ section.addEventListener('focusin',pause);
+ section.addEventListener('focusout',event=>{if(!section.contains(event.relatedTarget))resume();});
+ section.addEventListener('touchstart',pause,{passive:true});
+ section.addEventListener('touchend',()=>{if(!section.querySelector('.review-card.expanded'))resume();},{passive:true});
+ track.addEventListener('click',event=>{if(event.target.closest('.review-expand')){if(track.querySelector('.review-card.expanded'))pause();else resume();}});
+ window.addEventListener('resize',()=>{render();start();});
+ if(reducedMotion.addEventListener)reducedMotion.addEventListener('change',start);
+ render();start();
 })();
 
 // Standardize the footer across all site pages.
