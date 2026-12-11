@@ -287,25 +287,33 @@ document.head.appendChild(jotformLoader);
 const curatedGoogleReviews=[{"name":"Echo Underwood","text":"HarrisFCS is a great company to work with! They are very responsive and helpful! I would recommend them 💯 !!","rating":5},{"name":"Laura Gonzalez-Covert","text":"I have been working with Ian for about a year plus now. He is knowledgeable, and professional. having someone to reach out to as a small business owner that can help me with IT issues is gold. Working in financial services and having the IT and security in place is piece of mind. Local US based company easy and great to work with. If you are looking for someone to complete your IT needs, please contact Ian you will not regret the decision!","rating":5},{"name":"Zachary Boutin","text":"Ian and his team are excellent. They are detailed, responsive, and incredibly knowledgeable. Cyber security and the importance of having a trusted partner to help manage operations in this day and age cannot be underestimated. Ian has demonstrated for years that he and his team are agile and will respond promptly to urgent matters to ensure your business can continue to run smoothly. They stay on top of emerging technology and threats and help explain the threat environment well. We greatly appreciate their support.","rating":5},{"name":"Endless Summer Garden Supply","text":"Harris FCS is great. They are always on call to help get issues addressed quickly. It’s great having someone that knows a lot more about computers than we do. Thanks Ian!","rating":5,"reviewer":"Grants Pass Store"},{"name":"Jennifer Michaels","text":"Great IT service","rating":5},{"name":"Michelle Ezell","text":"I highly recommend Harris FCS! Ian has been an invaluable resource for my tax practice. As a business owner handling highly sensitive client information, having someone I can trust with my technology and data security is incredibly important.\n\nIan is knowledgeable, responsive, reliable, and proactive. From managing my automated backups and monitoring my computer systems to developing and implementing my Written Information Security Plan (WISP), he helps keep my business running smoothly and securely.\n\nI especially appreciate that he understands the unique technology and security needs of a tax practice, including the software I use. He takes the time to explain things, answer my questions, and make recommendations with my business's best interests in mind.\n\nHaving Ian handle my IT needs gives me tremendous peace of mind and allows me to focus on taking care of my clients. I cannot recommend Harris FCS highly enough!","rating":5},{"name":"Kathleen Miles","text":"Ian is the most incredible security tech I've ever worked with. I highly recommend him!","rating":5},{"name":"Zak Barsuglia","text":"Ian is super knowledgeable and very communicative. They setup my office, helped with security, and I will not use anyone else!","date":"2025-06-24","rating":5},{"name":"Laurel Okorofsky","text":"Attentive and efficient, super knowledgeable and real-world savvy. I feel lucky to have found this great local service!","date":"2023-09-29","rating":5},{"name":"Yulia Marynik","text":"Great service, very fast to respond and very honest. We've hired Ian for our business multiple times and so far had only great experience","date":"2020-12-10","rating":5},{"name":"Kara Kraft","text":"My family has utilized HarrisFCS many times. Ian has helped solve a variety of technology issues in a prompt and professional manner. I would highly recommend this organization.","date":"2020-09-13","rating":5},{"name":"Staci O'Shea","text":"Ian was fantastic and detailed, he completed a large scale residential project for me including networking, cabling, and home office setup. Will definitely be using him regularly and recommending him to all.","date":"2024-02-19","rating":5},{"name":"Josh Blakeley","text":"Fixed all our issues! Was so great to work With!","date":"2024-03-21","rating":5},{"name":"Alan Churchill","text":"Great service...Ian is very knowledgeable.","date":"2023-09-29","rating":5},{"name":"Samantha Domask","text":"Excellent service! Very nice and walked us through what he did to fix our printer. He was very kind and helpful!","date":"2020-09-15","rating":5},{"name":"Sue clymens","text":"I keep goofing up my review and losing it. ian was awesome, and being 76, I needed mobile repair ! He was pleasant, professional, patient and fixed my computer up great. Nice young man.","rating":5}];
 (function initReviewCarousel(){
  const section=document.querySelector('.client-reviews');if(!section)return;
- const track=section.querySelector('[data-reviews-track]');const viewport=section.querySelector('[data-reviews-viewport]');
- const prev=section.querySelector('[data-review-prev]');const next=section.querySelector('[data-review-next]');
+ const track=section.querySelector('[data-reviews-track]');
+ const viewport=section.querySelector('[data-reviews-viewport]');
+ const prev=section.querySelector('[data-review-prev]');
+ const next=section.querySelector('[data-review-next]');
  const reviews=curatedGoogleReviews.filter(r=>r.rating===5&&r.name&&r.text);
- if(!reviews.length){const empty=document.createElement('div');empty.className='review-empty';empty.textContent='Verified client reviews will appear here soon.';viewport.replaceChildren(empty);prev.hidden=true;next.hidden=true;return;}
- reviews.forEach(r=>{const card=document.createElement('article');card.className='review-card';const stars=document.createElement('div');stars.className='review-stars';stars.setAttribute('aria-label','5 out of 5 stars');stars.textContent='★★★★★';const quote=document.createElement('p');quote.className='review-quote';quote.textContent='“'+r.text+(r.excerpt?'…':'')+'”';const name=document.createElement('div');name.className='review-person';name.textContent=r.name+(r.reviewer?' · reviewed as '+r.reviewer:'');const source=document.createElement('a');source.className='review-source';source.textContent='Google Reviews ↗';source.href='https://www.google.com/maps/search/?api=1&query=HarrisFCS+Grants+Pass+Oregon';source.target='_blank';source.rel='noopener noreferrer';card.append(stars,quote,name,source);track.appendChild(card)});
- // Seamless, slow horizontal movement. Pause on hover, focus, or reduced-motion preference.
- const reduced=window.matchMedia('(prefers-reduced-motion: reduce)');
- if(reviews.length<2){prev.hidden=true;next.hidden=true;return;}
- const originalCards=Array.from(track.children);
- originalCards.forEach(card=>{const copy=card.cloneNode(true);copy.setAttribute('aria-hidden','true');copy.querySelectorAll('a').forEach(a=>a.tabIndex=-1);track.appendChild(copy)});
- let offset=0,last=0,paused=false;
- const cycleWidth=()=>track.children[originalCards.length].offsetLeft-track.children[0].offsetLeft;
- const render=()=>{const width=cycleWidth();if(width>0){offset=((offset%width)+width)%width;track.style.transform='translate3d('+(-offset)+'px,0,0)'}};
- const animate=t=>{if(last&&!paused&&!reduced.matches){offset+=(t-last)*0.025;render()}last=t;requestAnimationFrame(animate)};
- track.addEventListener('mouseenter',()=>paused=true);track.addEventListener('mouseleave',()=>paused=false);
- track.addEventListener('focusin',()=>paused=true);track.addEventListener('focusout',e=>{if(!track.contains(e.relatedTarget))paused=false});
- const shift=dir=>{const width=originalCards[0].getBoundingClientRect().width+(parseFloat(getComputedStyle(track).gap)||0);offset+=dir*width;render()};
- prev.addEventListener('click',()=>shift(-1));next.addEventListener('click',()=>shift(1));
- window.addEventListener('resize',render);requestAnimationFrame(animate);
+ if(!reviews.length){viewport.textContent='Reviews will appear here soon.';prev.hidden=next.hidden=true;return;}
+ const sourceUrl='https://www.google.com/maps/search/?api=1&query=HarrisFCS+Grants+Pass+Oregon';
+ reviews.forEach((r,i)=>{
+  const card=document.createElement('article');card.className='review-card';
+  const stars=document.createElement('div');stars.className='review-stars';stars.textContent='★★★★★';stars.setAttribute('aria-label','5 out of 5 stars');
+  const quote=document.createElement('p');quote.className='review-quote';quote.textContent='“'+r.text+(r.excerpt?'…':'')+'”';quote.id='review-quote-'+i;
+  const toggle=document.createElement('button');toggle.type='button';toggle.className='review-expand';toggle.textContent='Read full review';toggle.setAttribute('aria-expanded','false');toggle.setAttribute('aria-controls',quote.id);
+  if(r.text.length<=215)toggle.hidden=true;
+  toggle.addEventListener('click',()=>{const open=card.classList.toggle('expanded');toggle.textContent=open?'Show less':'Read full review';toggle.setAttribute('aria-expanded',String(open));});
+  const footer=document.createElement('div');footer.className='review-card-footer';
+  const name=document.createElement('div');name.className='review-person';name.textContent=r.name+(r.reviewer?' · reviewed as '+r.reviewer:'');
+  const source=document.createElement('a');source.className='review-source';source.textContent='Google Reviews ↗';source.href=sourceUrl;source.target='_blank';source.rel='noopener noreferrer';
+  footer.append(name,source);card.append(stars,quote,toggle,footer);track.append(card);
+ });
+ let index=0;
+ const visible=()=>window.innerWidth<=600?1:window.innerWidth<=900?2:3;
+ const maxIndex=()=>Math.max(0,reviews.length-visible());
+ function render(){index=Math.max(0,Math.min(index,maxIndex()));const card=track.firstElementChild;if(!card)return;const gap=parseFloat(getComputedStyle(track).columnGap)||18;track.style.transform='translate3d('+(-index*(card.getBoundingClientRect().width+gap))+'px,0,0)';prev.disabled=index===0;next.disabled=index===maxIndex();}
+ prev.addEventListener('click',()=>{index--;render()});
+ next.addEventListener('click',()=>{index++;render()});
+ window.addEventListener('resize',render);
+ render();
 })();
 
 // Standardize the footer across all site pages.
