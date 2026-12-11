@@ -151,3 +151,19 @@ body{font-family:"IBM Plex Sans","Segoe UI",Arial,sans-serif;font-size:16.5px;li
 @media(max-width:900px){.client-reviews .reviews-track{grid-auto-columns:calc((100% - 18px)/2)}}
 @media(max-width:600px){.client-reviews .reviews-track{grid-auto-columns:100%}.client-reviews .reviews-heading{align-items:flex-start;flex-wrap:wrap}.client-reviews .review-controls{justify-content:flex-start}.client-reviews .review-card{min-height:290px}.client-reviews .google-rating strong{font-size:27px}.client-reviews .google-rating-stars{font-size:22px}}
 @media(prefers-reduced-motion:reduce){.client-reviews .reviews-track{transition:none!important}}
+
+/* Restrained console polish: status strip, subtle separation and a tidy activity log. */
+.hero-terminal{border-radius:14px;box-shadow:0 22px 58px rgba(8,24,41,.20);grid-template-rows:auto auto minmax(0,1fr)}
+.hero-terminal .terminal-chrome{background:#142336;border-bottom-color:rgba(178,208,220,.13)}
+.hero-terminal .terminal-statusbar{display:flex;align-items:center;gap:22px;padding:12px 21px;background:#0b192a;border-bottom:1px solid rgba(164,204,220,.12);color:#a8bfcb;font:600 10px/1.2 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;letter-spacing:.02em}
+.hero-terminal .terminal-statusbar span{display:inline-flex;align-items:center;gap:7px}
+.hero-terminal .terminal-statusbar i{width:6px;height:6px;border-radius:50%;background:#64d9aa;box-shadow:0 0 7px rgba(100,217,170,.25)}
+.hero-terminal .terminal-screen{min-height:0;overflow-y:auto;scrollbar-width:thin;scrollbar-color:#32495c transparent;padding:22px 21px 25px}
+.hero-terminal .terminal-history{gap:13px;margin-bottom:16px}
+.hero-terminal .terminal-entry{border-left:1px solid rgba(100,217,170,.19);padding-left:11px;opacity:.94}
+.hero-terminal .terminal-output{color:#afc7d0}
+.hero-terminal .terminal-command{color:#e4f0f5}
+@media(max-width:520px){.hero-terminal .terminal-statusbar{gap:12px;flex-wrap:wrap;padding:10px 15px}.hero-terminal .terminal-screen{padding:17px 15px}}
+/* Restore smooth manual and automatic one-card review advances. */
+.client-reviews .reviews-track{transition:transform .65s cubic-bezier(.22,.61,.36,1)!important}
+@media(prefers-reduced-motion:reduce){.client-reviews .reviews-track{transition:none!important}}
