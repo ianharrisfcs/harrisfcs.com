@@ -125,3 +125,7 @@ body{font-family:"Aptos","Segoe UI Variable Text","Segoe UI",-apple-system,Blink
 .client-reviews .google-rating strong{font-size:21px;color:#182e40}
 .client-reviews .google-rating-stars{color:#d79c15;letter-spacing:2px;font-size:17px}
 .client-reviews .google-rating:hover{text-decoration:underline;text-underline-offset:3px}
+
+/* Place the Google rating above the carousel navigation. */
+.client-reviews .review-controls{display:flex;flex-wrap:wrap;justify-content:flex-end;align-items:center;gap:8px;max-width:220px}
+.client-reviews .review-controls .google-rating{flex:0 0 100%;justify-content:flex-end;margin:0 0 7px;white-space:nowrap}
