@@ -221,3 +221,17 @@ body{font-family:"IBM Plex Sans","Segoe UI",Arial,sans-serif;font-size:16.5px;li
 @media(max-width:800px){.home-industries-grid>.directory-view-all{grid-column:1;margin-top:0}}
 @media(max-width:600px){.directory-grid{grid-template-columns:1fr}.directory-card{min-height:0}.directory-next{flex-direction:column;align-items:flex-start}.directory-hero{padding:50px 0}.directory-section{padding:45px 0 60px}}
 @media(prefers-reduced-motion:reduce){.directory-card{transition:none}}
+
+/* Contact introduction: concise onboarding explanation, without competing with the form. */
+#contact .contact-intro{max-width:550px}
+#contact .contact-approach{margin:26px 0 22px}
+#contact .contact-approach h3{font-size:1.05rem;margin:0 0 12px}
+#contact .contact-approach ol{list-style:none;counter-reset:contact-steps;margin:0;padding:0;display:grid;gap:14px}
+#contact .contact-approach li{position:relative;counter-increment:contact-steps;padding-left:35px;color:#52657a;font-size:.95rem;line-height:1.6}
+#contact .contact-approach li::before{content:counter(contact-steps);position:absolute;left:0;top:1px;width:23px;height:23px;display:grid;place-items:center;border:1px solid #a9cec1;border-radius:50%;color:#087451;font-size:.75rem;font-weight:700}
+#contact .contact-approach li strong{color:#122436}
+#contact .contact-wisp{padding:17px 19px}
+#contact .contact-wisp p{margin:5px 0 0;line-height:1.55}
+#contact .contact-wisp a,#contact .contact-direct a{color:#087451;text-decoration:underline;text-underline-offset:3px}
+#contact .contact-direct{font-size:.88rem;margin-top:18px;color:#52657a}
+@media(max-width:700px){#contact .contact-approach{margin-top:22px}}
