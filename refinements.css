@@ -130,3 +130,24 @@ body{font-family:"IBM Plex Sans","Segoe UI",Arial,sans-serif;font-size:16.5px;li
 /* Place the Google rating above the carousel navigation. */
 .client-reviews .review-controls{display:flex;flex-wrap:wrap;justify-content:flex-end;align-items:center;gap:8px;max-width:220px}
 .client-reviews .review-controls .google-rating{flex:0 0 100%;justify-content:flex-end;margin:0 0 7px;white-space:nowrap}
+
+/* Compact, readable, manually controlled review carousel. */
+.client-reviews .reviews-heading{align-items:center}
+.client-reviews .review-controls{max-width:none;display:flex;align-items:center}
+.client-reviews .review-controls .google-rating{flex:auto;margin:0;gap:10px}
+.client-reviews .google-rating strong{font-size:30px;line-height:1.1}
+.client-reviews .google-rating-stars{font-size:24px;letter-spacing:2px}
+.client-reviews .reviews-viewport{overflow:hidden}
+.client-reviews .reviews-track{display:grid;grid-auto-flow:column;grid-auto-columns:calc((100% - 36px)/3);gap:18px;align-items:start;transition:transform .35s ease!important;will-change:transform}
+.client-reviews .review-card{min-width:0;min-height:310px;height:auto;padding:24px;display:flex;flex-direction:column;align-self:start}
+.client-reviews .review-quote{font-size:15px;line-height:1.65;margin:0 0 12px;flex:0 0 auto;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:5;line-clamp:5;overflow:hidden;white-space:pre-line}
+.client-reviews .review-card.expanded .review-quote{display:block;overflow:visible;-webkit-line-clamp:unset;line-clamp:unset}
+.client-reviews .review-expand{display:inline-block;align-self:flex-start;padding:3px 0;border:0;background:none;color:var(--teal);font:600 13px/1.4 "IBM Plex Sans",sans-serif;cursor:pointer;text-decoration:underline;text-underline-offset:3px}
+.client-reviews .review-expand[hidden]{display:none}
+.client-reviews .review-card-footer{margin-top:auto;padding-top:22px}
+.client-reviews .review-navigation{display:flex;justify-content:center;gap:12px;margin-top:24px}
+.client-reviews .review-navigation .review-arrow{height:42px;width:42px}
+.client-reviews .reviews-foot{margin-top:12px}
+@media(max-width:900px){.client-reviews .reviews-track{grid-auto-columns:calc((100% - 18px)/2)}}
+@media(max-width:600px){.client-reviews .reviews-track{grid-auto-columns:100%}.client-reviews .reviews-heading{align-items:flex-start;flex-wrap:wrap}.client-reviews .review-controls{justify-content:flex-start}.client-reviews .review-card{min-height:290px}.client-reviews .google-rating strong{font-size:27px}.client-reviews .google-rating-stars{font-size:22px}}
+@media(prefers-reduced-motion:reduce){.client-reviews .reviews-track{transition:none!important}}
