@@ -167,3 +167,6 @@ body{font-family:"IBM Plex Sans","Segoe UI",Arial,sans-serif;font-size:16.5px;li
 /* Restore smooth manual and automatic one-card review advances. */
 .client-reviews .reviews-track{transition:transform .65s cubic-bezier(.22,.61,.36,1)!important}
 @media(prefers-reduced-motion:reduce){.client-reviews .reviews-track{transition:none!important}}
+
+/* Continuous testimonial marquee: JS advances by pixels, without easing or pauses. */
+.client-reviews .reviews-track{transition:none!important}
