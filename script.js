@@ -254,34 +254,58 @@ const removeNetlifyBadge=()=>{
 removeNetlifyBadge();
 new MutationObserver(removeNetlifyBadge).observe(document.documentElement,{childList:true,subtree:true});
 
-// HarrisFCS Jotform AI Agent ,  copied from the prior site source.
-const jotformLoader=document.createElement('script');
-jotformLoader.src='https://cdn.jotfor.ms/s/umd/latest/for-embedded-agent.js';
-jotformLoader.onload=()=>{
-  if(!window.AgentInitializer) return;
-  window.AgentInitializer.init({
-    agentRenderURL:'https://agent.jotform.com/0196a66dafd075e799d373f79a1e2a8e7bfe',
-    rootId:'JotformAgent-0196a66dafd075e799d373f79a1e2a8e7bfe',
-    formID:'0196a66dafd075e799d373f79a1e2a8e7bfe',
-    queryParams:['skipWelcome=1','maximizable=1'],
-    domain:'https://www.jotform.com',
-    isDraggable:false,
-    background:'linear-gradient(180deg, #3A5800 0%, #3A5800 100%)',
-    buttonBackgroundColor:'#004BB6',
-    buttonIconColor:'#F8FEEC',
-    variant:false,
-    customizations:{
-      greeting:'Yes',
-      greetingMessage:'Hi! How can I assist you?',
-      openByDefault:'No',
-      pulse:'Yes',
-      position:'right',
-      autoOpenChatIn:'0'
-    },
-    isVoice:false
-  });
-};
-document.head.appendChild(jotformLoader);
+// Keep the agent and its third-party cookies off the initial page load.
+(()=>{
+  const chat=document.createElement('button');
+  chat.type='button';
+  chat.textContent='Chat';
+  chat.setAttribute('aria-label','Open AI chat');
+  chat.style.cssText='position:fixed;bottom:20px;right:20px;z-index:50;min-width:60px;height:56px;padding:0 14px;border:0;border-radius:28px;background:#004bb6;color:white;font:bold 16px system-ui;cursor:pointer;box-shadow:0 3px 12px #0003';
+  document.body.appendChild(chat);
+  chat.onclick=()=>{
+    chat.disabled=true;
+    chat.textContent='Loading…';
+    const loader=document.createElement('script');
+    function fallback(){
+      clearTimeout(timer);
+      chat.disabled=false;
+      chat.textContent='Open chat ↗';
+      chat.setAttribute('aria-label','Open AI chat in a new tab');
+      chat.onclick=()=>window.open('https://agent.jotform.com/0196a66dafd075e799d373f79a1e2a8e7bfe','_blank','noopener');
+    }
+    const timer=setTimeout(fallback,15000);
+    loader.onerror=fallback;
+    loader.onload=async()=>{
+      try {
+        await window.AgentInitializer.init({
+          agentRenderURL:'https://agent.jotform.com/0196a66dafd075e799d373f79a1e2a8e7bfe',
+          rootId:'JotformAgent-0196a66dafd075e799d373f79a1e2a8e7bfe',
+          formID:'0196a66dafd075e799d373f79a1e2a8e7bfe',
+          queryParams:['skipWelcome=1','maximizable=1'],
+          domain:'https://www.jotform.com',
+          isDraggable:false,
+          background:'linear-gradient(180deg, #3A5800 0%, #3A5800 100%)',
+          buttonBackgroundColor:'#004BB6',
+          buttonIconColor:'#F8FEEC',
+          variant:false,
+          customizations:{
+            greeting:'Yes',
+            greetingMessage:'Hi! How can I assist you?',
+            openByDefault:'Yes',
+            pulse:'Yes',
+            position:'right',
+            autoOpenChatIn:'0'
+          },
+          isVoice:false
+        });
+        clearTimeout(timer);
+        chat.remove();
+      } catch { fallback(); }
+    };
+    loader.src='https://cdn.jotfor.ms/s/umd/latest/for-embedded-agent.js';
+    document.head.appendChild(loader);
+  };
+})();
 
 // Curated Google review display. Add only independently verified, verbatim reviews.
 // Entries: {name, text, rating:5, date:'YYYY-MM-DD', url:'https://...'}
