@@ -22,24 +22,9 @@ document.querySelectorAll('[data-year]').forEach(el=>el.textContent=new Date().g
 // the company's primary navigation. Older pages sometimes include a second
 // legacy contact span; normalize those away so email/phone only appear once.
 document.querySelectorAll('.topbar .wrap').forEach(wrap=>{
-  const nonDivChildren=[...wrap.children].filter(el=>el.tagName!=='DIV');
-  let locationLabel=nonDivChildren.shift();
-  if(!locationLabel){
-    locationLabel=document.createElement('span');
-    wrap.prepend(locationLabel);
-  }
-  locationLabel.textContent='Oregon-based · Serving nationwide';
-  nonDivChildren.forEach(el=>el.remove());
-
-  let links=wrap.querySelector('.topbar-links');
-  if(!links){
-    links=document.createElement('div');
-    links.className='topbar-links';
-    wrap.appendChild(links);
-  }
-  links.innerHTML='<a href="mailto:office@harrisfcs.com">office@harrisfcs.com</a><a href="tel:+15412040597">541-204-0597</a><a href="https://wispcheck.com" target="_blank" rel="noopener">WISPCheck ↗</a><a href="https://www.skool.com/securetax-network-3635" target="_blank" rel="noopener">Skool ↗</a><a href="https://harrisfcs.rmmservices.net/" target="_blank" rel="noopener">Client Portal ↗</a>';
+  wrap.innerHTML='<div class="topbar-links"><a href="mailto:office@harrisfcs.com">office@harrisfcs.com</a><a href="tel:+15412040597">541-204-0597</a></div><div class="topbar-links"><a href="https://wispcheck.com" target="_blank" rel="noopener">WISPCheck ↗</a><a href="https://www.skool.com/securetax-network-3635" target="_blank" rel="noopener">Skool ↗</a><a href="/kb/">Knowledge Base</a><a href="https://harrisfcs.rmmservices.net/" target="_blank" rel="noopener">Client Portal ↗</a></div>';
 });
-
+ 
 // Shared navigation with accessible dropdowns for services and industries.
 document.querySelectorAll('.navlinks').forEach(navlinks=>{
   const contactHref=(location.pathname==='/' || location.pathname==='/index.html')?'#contact':'/#contact';
